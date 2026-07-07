@@ -20,6 +20,7 @@
         --muted: #b8aa9b;
         --orange: #f97316;
         --orange-soft: #d47a3f;
+        --panel: rgba(17, 17, 17, 0.78);
         --line: rgba(212, 122, 63, 0.18);
       }
 
@@ -96,18 +97,23 @@
 
       .site-header {
         align-items: center;
-        background: linear-gradient(90deg, rgba(18, 23, 24, 0.34), rgba(14, 14, 14, 0.2));
+        background: linear-gradient(90deg, rgba(8, 8, 8, 0.78), rgba(10, 8, 7, 0.68));
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 999px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(18px) saturate(130%);
+        box-shadow:
+          0 18px 56px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        backdrop-filter: none;
         display: flex;
         justify-content: space-between;
         margin: 26px auto 0;
         max-width: 1120px;
         min-height: 64px;
         padding: 8px 22px 8px 14px;
+        position: sticky;
+        top: 18px;
         width: calc(100% - 48px);
+        z-index: 30;
       }
 
       .brand {
@@ -161,11 +167,39 @@
         border-color: rgba(212, 122, 63, 0.75);
       }
 
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.055);
+        color: #ffffff;
+      }
+
       .hero {
-        min-height: 430px;
-        padding: 42px clamp(18px, 5vw, 72px) 34px;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        min-height: calc(100svh - 96px);
+        overflow: hidden;
+        padding: 44px clamp(18px, 5vw, 72px) 64px;
         position: relative;
         text-align: center;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.22), transparent),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+        content: "";
+        height: 1px;
+        left: 50%;
+        max-width: 780px;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 62vw;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
       }
 
       .eyebrow {
@@ -211,6 +245,74 @@
       .hero p strong {
         color: var(--orange);
         font-weight: 800;
+      }
+
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 28px auto 0;
+      }
+
+      .hero-badges span,
+      .scroll-cue {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: #cfc4b9;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        padding: 10px 14px;
+        text-transform: uppercase;
+      }
+
+      .hero-stats {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 38px auto 0;
+        max-width: 760px;
+      }
+
+      .stat-card {
+        background:
+          radial-gradient(circle at 30% 0%, rgba(249, 115, 22, 0.14), transparent 38%),
+          rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 18px;
+        padding: 18px 16px;
+      }
+
+      .stat-card strong {
+        color: #ffffff;
+        display: block;
+        font-size: 26px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .stat-card span {
+        color: #a99d92;
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-transform: uppercase;
+      }
+
+      .scroll-cue {
+        display: inline-flex;
+        margin-top: 38px;
+        transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+      }
+
+      .scroll-cue:hover {
+        border-color: rgba(249, 115, 22, 0.55);
+        color: #ffffff;
+        transform: translateY(-2px);
       }
 
       .hero-actions {
@@ -288,8 +390,51 @@
         color: var(--text);
       }
 
+      .service-strip {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0 auto clamp(70px, 8vw, 110px);
+        max-width: 1120px;
+        padding: 0 24px;
+      }
+
+      .service-strip article {
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)),
+          rgba(7, 7, 7, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 20px;
+        min-height: 190px;
+        padding: 24px;
+      }
+
+      .service-strip span {
+        color: var(--orange);
+        display: block;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        margin-bottom: 28px;
+      }
+
+      .service-strip h2 {
+        color: #ffffff;
+        font-size: clamp(20px, 2vw, 28px);
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+
+      .service-strip p {
+        color: #a99d92;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.45;
+        margin: 0;
+      }
+
       .works {
-        padding: 4px clamp(18px, 5vw, 72px) 70px;
+        padding: 8px clamp(18px, 5vw, 72px) 86px;
       }
 
       .section-title {
@@ -371,10 +516,14 @@
       }
 
       .work-card {
-        background: rgba(17, 17, 17, 0.9);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+          var(--panel);
         border: 1px solid rgba(255, 255, 255, 0.13);
         border-radius: 18px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 24px 80px rgba(0, 0, 0, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
         display: block;
         min-height: 100%;
         overflow: hidden;
@@ -401,7 +550,9 @@
       }
 
       .work-card:hover {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        box-shadow:
+          0 28px 90px rgba(249, 115, 22, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
         transform: translateY(calc(var(--float, 0) - 6px));
       }
 
@@ -533,9 +684,15 @@
       .video-title {
         color: #ffffff;
         display: block;
-        font-size: 18px;
-        font-weight: 900;
+        font-size: 17px;
+        font-weight: 800;
         line-height: 1.2;
+        text-align: center;
+      }
+
+      .video-meta {
+        display: block;
+        padding: 18px 18px 20px;
         text-align: center;
       }
 
@@ -705,7 +862,9 @@
       }
 
       .short-card {
-        background: #111111;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+          #111111;
         border: 1px solid rgba(255, 255, 255, 0.13);
         border-radius: 12px;
         box-shadow:
@@ -798,7 +957,7 @@
       .clients {
         background:
           radial-gradient(circle at 18% 18%, rgba(212, 122, 63, 0.1), transparent 24%),
-          linear-gradient(180deg, rgba(9, 8, 7, 0.98), rgba(12, 9, 7, 0.98));
+          linear-gradient(180deg, rgba(9, 8, 7, 0.98), rgba(15, 11, 8, 0.98));
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
         display: flex;
         flex-direction: column;
@@ -995,6 +1154,12 @@
         justify-content: center;
         min-height: 46px;
         padding: 14px 24px;
+        transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+      }
+
+      .final-cta a:hover {
+        border-color: rgba(255, 185, 132, 0.72);
+        transform: translateY(-3px);
       }
 
       .contact-actions {
@@ -1162,6 +1327,32 @@
         width: 54px;
       }
 
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 650ms ease, transform 650ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal,
+        .work-card,
+        .short-card,
+        .client-card,
+        .final-cta a,
+        .scroll-cue {
+          transition: none;
+        }
+
+        .client-card {
+          animation: none;
+        }
+      }
+
       .footer {
         border-top: 1px solid var(--line);
         color: var(--muted);
@@ -1188,6 +1379,11 @@
 
         .hero {
           padding-top: 24px;
+        }
+
+        .hero-stats,
+        .service-strip {
+          grid-template-columns: 1fr;
         }
 
         .hero-aside {
@@ -1287,19 +1483,58 @@
 
     <main>
       <section class="hero" aria-label="Presentación">
-        <div>
+        <div class="hero-content reveal">
           <p class="eyebrow">Editor & director creativo</p>
           <h1>Nicolito</h1>
           <p>
             Creando visuales de alto impacto con <strong>After Effects</strong> y <strong>Premiere Pro</strong>.
           </p>
+          <div class="hero-badges" aria-label="Especialidades">
+            <span>League of Legends</span>
+            <span>Shorts</span>
+            <span>Podcast</span>
+            <span>Motion</span>
+          </div>
+          <div class="hero-stats" aria-label="Datos destacados">
+            <div class="stat-card">
+              <strong>8</strong>
+              <span>Piezas seleccionadas</span>
+            </div>
+            <div class="stat-card">
+              <strong>1&nbsp;click</strong>
+              <span>Para ver cada video</span>
+            </div>
+            <div class="stat-card">
+              <strong>4</strong>
+              <span>Creadores destacados</span>
+            </div>
+          </div>
+          <a class="scroll-cue" href="#trabajos">Ver portfolio</a>
         </div>
         <span class="software-chip ae">Ae</span>
         <span class="software-chip">Pr</span>
       </section>
 
+      <section class="service-strip reveal" aria-label="Especialidades de edición">
+        <article>
+          <span>01</span>
+          <h2>Ritmo de retención</h2>
+          <p>Cortes, zooms y timing pensados para que el video no pierda energía.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Shorts nativos</h2>
+          <p>Piezas verticales listas para TikTok, Reels y YouTube Shorts.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Packaging visual</h2>
+          <p>Miniatura, color y motion para que cada proyecto se sienta sólido.</p>
+        </article>
+      </section>
+
       <section class="works" id="trabajos" aria-label="Trabajos">
-        <div class="portfolio-head">
+        <div class="portfolio-head reveal">
           <div>
             <p class="portfolio-kicker">Portafolio</p>
             <h2 class="section-title">Mis mejores videos</h2>
@@ -1308,12 +1543,12 @@
             Trabajos pensados para retener, impactar y hacer que cada miniatura invite a quedarse mirando.
           </p>
         </div>
-        <div class="portfolio-tabs" aria-label="Cambiar vista de portfolio">
+        <div class="portfolio-tabs reveal" aria-label="Cambiar vista de portfolio">
           <button class="portfolio-tab is-active" type="button" data-tab-target="trabajo">Videos</button>
           <button class="portfolio-tab" type="button" data-tab-target="shorts">Shorts</button>
         </div>
         <div class="portfolio-panel" data-panel="trabajo">
-        <div class="work-grid">
+        <div class="work-grid reveal">
           <button class="work-card video-link" type="button" data-video-id="Kg8n56CO4qw" data-video-url="https://www.youtube.com/watch?v=Kg8n56CO4qw" data-video-title="Skarner promo a maestro" aria-label="Reproducir Skarner promo a maestro">
             <div class="preview">
               <img
@@ -1451,7 +1686,7 @@
       </section>
 
       <section class="clients" id="clientes" aria-label="Clientes">
-        <div class="clients-head">
+        <div class="clients-head reveal">
           <div>
             <p class="clients-kicker">Con quién trabajo</p>
             <h2>Clientes</h2>
@@ -1460,7 +1695,7 @@
             Creadores y proyectos donde el ritmo, la miniatura y la retención tienen que sentirse desde el primer segundo.
           </p>
         </div>
-        <div class="client-marquee" aria-label="Clientes en movimiento">
+        <div class="client-marquee reveal" aria-label="Clientes en movimiento">
           <div class="client-track" data-client-track>
             <div class="client-grid">
               <article class="client-card" data-client="nickdaboom" data-followers="524K">
@@ -1543,7 +1778,7 @@
       </section>
 
       <section class="final-cta" id="contacto" aria-label="Contacto final">
-        <div>
+        <div class="reveal">
           <h2>Trabajemos <strong>juntos</strong></h2>
           <div class="contact-actions">
             <a class="contact-pill" href="mailto:nicolitoedit@gmail.com">
@@ -1564,7 +1799,7 @@
 
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer reveal">
       <div>
         <p class="footer-brand">Nico<span>lito</span></p>
         <p>Editor de video para creadores que quieren que sus videos se vean más sólidos, rápidos y profesionales.</p>
@@ -1741,6 +1976,25 @@
           });
         })
         .catch(() => {});
+
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+        );
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      }
 
       const portfolioTabs = document.querySelectorAll("[data-tab-target]");
       const portfolioPanels = document.querySelectorAll("[data-panel]");
